@@ -66,7 +66,7 @@ THEMES = {
 
 W = 1180
 CARD_W = 578
-CARD_H = 176
+CARD_H = 214
 GAP = 14
 MARGIN = 5
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
@@ -203,7 +203,7 @@ def card(p, x, y, idx, t):
     b = 0.22 + idx * 0.14
     repo = p.get("repo", "").strip().replace("https://github.com/", "").replace("http://github.com/", "").rstrip("/")
     href = f"https://github.com/{esc(repo)}"
-    short_repo = repo if len(repo) <= 44 else repo[:41] + "…"
+    short_repo = repo if len(repo) <= 38 else repo[:35] + "…"
     accent_cycle = [t["PRIMARY"], t["TERTIARY"], t["SECONDARY"]]
     slot_accent = accent_cycle[idx % 3]
 
@@ -215,11 +215,11 @@ def card(p, x, y, idx, t):
         pass
     if days <= 30:
         status_dot = (
-            f'<circle cx="{CARD_W - 18}" cy="15" r="3.5" fill="{t["PRIMARY"]}">'
+            f'<circle cx="{CARD_W - 20}" cy="18" r="4.2" fill="{t["PRIMARY"]}">'
             f'<animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>'
         )
     else:
-        status_dot = f'<circle cx="{CARD_W - 18}" cy="15" r="3.2" fill="{t["TERTIARY"]}" opacity="0.65"/>'
+        status_dot = f'<circle cx="{CARD_W - 20}" cy="18" r="3.8" fill="{t["TERTIARY"]}" opacity="0.72"/>'
 
     parts = [
         f'<a href="{href}" target="_blank">',
@@ -228,10 +228,10 @@ def card(p, x, y, idx, t):
         f'<rect width="{CARD_W}" height="{CARD_H}" rx="12" fill="{t["PANEL"]}" stroke="{t["STROKE"]}">'
         f'<animate attributeName="stroke" values="{t["STROKE_LO"]};{t["STROKE_HI"]};{t["STROKE_LO"]}" '
         f'dur="4.8s" begin="{b + idx * 0.6:.2f}s" repeatCount="indefinite"/></rect>',
-        f'<rect width="{CARD_W}" height="30" rx="12" fill="{t["PANEL_BAR"]}"/>',
-        f'<rect y="18" width="{CARD_W}" height="12" fill="{t["PANEL_BAR"]}"/>',
-        f'<line x1="0" y1="30" x2="{CARD_W}" y2="30" stroke="{t["BARLINE"]}"/>',
-        f'<text x="16" y="19" font-size="10" fill="{t["MUTED"]}">'
+        f'<rect width="{CARD_W}" height="36" rx="12" fill="{t["PANEL_BAR"]}"/>',
+        f'<rect y="20" width="{CARD_W}" height="16" fill="{t["PANEL_BAR"]}"/>',
+        f'<line x1="0" y1="36" x2="{CARD_W}" y2="36" stroke="{t["BARLINE"]}"/>',
+        f'<text x="16" y="23" font-size="12.5" font-weight="600" fill="{t["MUTED"]}">'
         f'<tspan fill="{slot_accent}">&#9679;</tspan> {esc(short_repo)}</text>',
         status_dot,
     ]
@@ -245,69 +245,77 @@ def card(p, x, y, idx, t):
     )
     logo = p.get("_logo_b64")
     if logo:
-        parts.append(f'<g>{float_anim}<image x="16" y="46" width="42" height="42" href="{logo}" preserveAspectRatio="xMidYMid meet"/></g>')
+        parts.append(f'<g>{float_anim}<image x="16" y="54" width="44" height="44" href="{logo}" preserveAspectRatio="xMidYMid meet"/></g>')
     else:
         parts.append(
             f'<g>{float_anim}'
-            f'<rect x="16" y="46" width="42" height="42" rx="10" fill="{t["MONO_BG"]}" stroke="{t["MONO_STROKE"]}"/>'
-            f'<g transform="translate(25,55)">{mono_glyph(idx, slot_accent)}</g>'
+            f'<rect x="16" y="54" width="44" height="44" rx="10" fill="{t["MONO_BG"]}" stroke="{t["MONO_STROKE"]}"/>'
+            f'<g transform="translate(26,64)">{mono_glyph(idx, slot_accent)}</g>'
             f'</g>'
         )
 
     # Index tag + name + blinking cursor
     name = esc(p.get("name", "unnamed"))
     parts.append(
-        f'<text x="72" y="63" font-size="16.5" font-weight="700" fill="{t["TEXT"]}">'
-        f'<tspan font-size="11" fill="{slot_accent}">0{idx + 1}/ </tspan>{name}'
+        f'<text x="74" y="76" font-size="20.5" font-weight="700" fill="{t["TEXT"]}">'
+        f'<tspan font-size="14" fill="{slot_accent}">0{idx + 1}/ </tspan>{name}'
         f'<tspan fill="{t["PRIMARY"]}">_<animate attributeName="opacity" values="1;0;1" dur="1.2s" '
         f'begin="{b + 0.4:.2f}s" repeatCount="indefinite"/></tspan></text>'
     )
 
-    # Description
-    for i, line in enumerate(wrap_text(p.get("description", ""), 46)):
-        parts.append(f'<text x="72" y="{83 + i * 16}" font-size="11" fill="{t["MUTED"]}">{esc(line)}</text>')
+    # Description (large, crisp 13.5px text, max 2 lines, generous gutter before donut legend)
+    for i, line in enumerate(wrap_text(p.get("description", ""), 35)):
+        parts.append(f'<text x="74" y="{102 + i * 20}" font-size="13.5" fill="{t["MUTED"]}">{esc(line)}</text>')
 
-    # Tags
-    tx = 72
+    # Tag pills (readable 12px)
+    tx = 74
     for tag in (p.get("tags") or [])[:3]:
-        tw = len(tag) * 6.5 + 14
+        tw = len(tag) * 7.8 + 20
         parts.append(
-            f'<rect x="{tx}" y="122" width="{tw:.0f}" height="18" rx="9" fill="{t["PILL_BG"]}" stroke="{t["PILL_STROKE"]}"/>'
-            f'<text x="{tx + tw / 2:.0f}" y="134.5" text-anchor="middle" font-size="9.5" fill="{t["PILL_TEXT"]}">{esc(tag)}</text>'
+            f'<rect x="{tx}" y="142" width="{tw:.0f}" height="24" rx="12" fill="{t["PILL_BG"]}" stroke="{t["PILL_STROKE"]}"/>'
+            f'<text x="{tx + tw / 2:.0f}" y="158.5" text-anchor="middle" font-size="12" font-weight="600" fill="{t["PILL_TEXT"]}">{esc(tag)}</text>'
         )
-        tx += tw + 7
+        tx += tw + 8
 
-    # Bottom metadata row
+    # Bottom metadata row (readable 13px)
     stars = p.get("stars", 0)
     homepage = p.get("homepage") or ""
-    live_badge = f'<tspan fill="{t["PRIMARY"]}" dx="14">&#9656; LIVE</tspan>' if homepage else ""
+    live_badge = f'<tspan fill="{t["PRIMARY"]}" dx="14" font-weight="700">&#9656; LIVE</tspan>' if homepage else ""
     parts.append(
-        f'<text x="72" y="160" font-size="10.5" fill="{t["MUTED"]}">'
+        f'<text x="74" y="192" font-size="13" fill="{t["MUTED"]}">'
         f'<tspan fill="{t["SECONDARY"]}">&#9733;</tspan> {stars}'
         f'<tspan fill="{t["DIM"]}" dx="14">updated {rel_time(p.get("pushed_at"))}</tspan>'
         f'{live_badge}</text>'
     )
 
-    # Language donut chart
+    # Language donut chart (bigger & clearer)
     langs = p.get("languages") or {}
     if langs:
-        cx, cy, r = CARD_W - 56, CARD_H // 2 + 12, 26
+        cx, cy, r = CARD_W - 56, CARD_H // 2 + 12, 30
         segs, legend = donut_segments(langs, cx, cy, r, b + 0.25, t)
-        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["RING_BG"]}" stroke-width="8.5"/>')
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["RING_BG"]}" stroke-width="9"/>')
         parts.append(segs)
         top = legend[0]
         parts.append(
-            f'<text x="{cx}" y="{cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{t["TEXT"]}">'
+            f'<text x="{cx}" y="{cy + 4.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{t["TEXT"]}">'
             f'{top[1] * 100:.0f}%</text>'
         )
-        dot_x = cx - r - 96
-        text_x = dot_x + 10
-        ly = cy - 18
+        lang_aliases = {
+            "JavaScript": "JS",
+            "TypeScript": "TS",
+            "Dockerfile": "Docker",
+            "PLpgSQL": "PL/pgSQL",
+        }
+        dot_x = cx - r - 110
+        text_x = dot_x + 12
+        ly = cy - 22
         for lang, frac, col in legend[:3]:
-            lbl = lang if len(lang) <= 10 else lang[:9] + "…"
-            parts.append(f'<circle cx="{dot_x}" cy="{ly}" r="3.2" fill="{col}"/>')
-            parts.append(f'<text x="{text_x}" y="{ly + 3.5}" font-size="9.5" fill="{t["MUTED"]}">{esc(lbl)} {frac * 100:.0f}%</text>')
-            ly += 17
+            lbl = lang_aliases.get(lang, lang)
+            if len(lbl) > 9:
+                lbl = lbl[:8] + "…"
+            parts.append(f'<circle cx="{dot_x}" cy="{ly}" r="3.8" fill="{col}"/>')
+            parts.append(f'<text x="{text_x}" y="{ly + 4}" font-size="11.5" font-weight="600" fill="{t["MUTED"]}">{esc(lbl)} {frac * 100:.0f}%</text>')
+            ly += 21
 
     parts.append("</g></a>")
     return "".join(parts)
@@ -316,7 +324,7 @@ def card(p, x, y, idx, t):
 def build(projects, theme="dark"):
     t = THEMES[theme]
     rows = math.ceil(len(projects) / 2)
-    H = 56 + rows * (CARD_H + GAP) + MARGIN
+    H = 62 + rows * (CARD_H + GAP) + MARGIN
     gid = f"proj_acc_{theme}"
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
@@ -328,15 +336,15 @@ def build(projects, theme="dark"):
         f'<stop offset="1" stop-color="{t["SECONDARY"]}"><animate attributeName="stop-color" '
         f'values="{t["SECONDARY"]};{t["PRIMARY"]};{t["TERTIARY"]};{t["SECONDARY"]}" dur="10s" repeatCount="indefinite"/></stop>'
         f'</linearGradient></defs>',
-        f'<text x="{MARGIN + 4}" y="20" font-size="11.5" letter-spacing="2.2" font-weight="700" fill="{t["PRIMARY"]}">SHIPPED.SYSTEMS</text>',
-        f'<text x="{MARGIN + 158}" y="20" font-size="10.5" fill="{t["DIM"]}">./projects.sh --featured --live</text>',
-        f'<text x="{W - MARGIN - 4}" y="20" text-anchor="end" font-size="10" fill="{t["MUTED"]}">'
+        f'<text x="{MARGIN + 5}" y="26" font-size="16" letter-spacing="2.2" font-weight="700" fill="{t["PRIMARY"]}">SHIPPED.SYSTEMS</text>',
+        f'<text x="{MARGIN + 224}" y="26" font-size="13" fill="{t["DIM"]}">./projects.sh --featured --live</text>',
+        f'<text x="{W - MARGIN - 5}" y="26" text-anchor="end" font-size="12.5" fill="{t["MUTED"]}">'
         f'<tspan fill="{t["PRIMARY"]}">&#9679;</tspan> {len(projects)} repositories · click any card</text>',
-        f'<line x1="{MARGIN}" y1="30" x2="{W - MARGIN}" y2="30" stroke="url(#{gid})" stroke-width="1.5" opacity="0.78"/>',
+        f'<line x1="{MARGIN}" y1="38" x2="{W - MARGIN}" y2="38" stroke="url(#{gid})" stroke-width="1.8" opacity="0.8"/>',
     ]
     for i, p in enumerate(projects):
         x = MARGIN + (i % 2) * (CARD_W + GAP + 4)
-        y = 44 + (i // 2) * (CARD_H + GAP)
+        y = 52 + (i // 2) * (CARD_H + GAP)
         out.append(card(p, x, y, i, t))
     out.append("</svg>")
     return "".join(out)

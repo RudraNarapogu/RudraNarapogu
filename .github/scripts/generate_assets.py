@@ -364,12 +364,12 @@ def build_hero(theme_name):
 
 
 def build_stack(theme_name):
-    """4-column Tech Stack & AI Automation Capabilities Matrix."""
+    """2x2 spacious Tech Stack & AI Capabilities Matrix — large, readable typography on GitHub."""
     t = THEMES[theme_name]
-    W, H = 1180, 200
+    W, H = 1180, 344
     p = f"stack_{theme_name}"
     cols = [
-        ("01 // AI & AUTO", t["PRIMARY"], ["n8n", "LLMs", "RAG", "OCR", "AI Agents", "Voice AI", "Prompts", "Groq"]),
+        ("01 // AI & AUTOMATION", t["PRIMARY"], ["n8n", "LLMs", "RAG", "OCR", "AI Agents", "Voice AI", "Prompts", "Groq"]),
         ("02 // LANGUAGES", t["TERTIARY"], ["Python", "Java", "JavaScript", "TypeScript", "C", "SQL", "PL/pgSQL"]),
         ("03 // WEB & APIS", t["SECONDARY"], ["React", "Django", "Node.js", "Express", "Tailwind", "Prisma", "Socket.IO", "REST"]),
         ("04 // DATA & CLOUD", t["PRIMARY"], ["MySQL", "PostgreSQL", "SQLite", "Docker", "AWS", "Git", "GitHub", "Linux"]),
@@ -382,41 +382,40 @@ def build_stack(theme_name):
         animated_border_defs(p, t),
         "</defs>",
         f'<rect width="{W}" height="{H}" rx="12" fill="{t["BG"]}"/>',
-        f'<text x="9" y="20" font-size="11.5" letter-spacing="2.2" font-weight="700" fill="{t["PRIMARY"]}">TECH.MATRIX</text>',
-        f'<text x="130" y="20" font-size="10.5" fill="{t["DIM"]}">./stack.sh --capabilities</text>',
-        f'<text x="{W - 9}" y="20" text-anchor="end" font-size="10" fill="{t["MUTED"]}">4 domains · production toolkit</text>',
-        f'<line x1="5" y1="30" x2="{W - 5}" y2="30" stroke="url(#{p}_accent)" stroke-width="1.5" opacity="0.78"/>',
+        f'<text x="10" y="26" font-size="16" letter-spacing="2.2" font-weight="700" fill="{t["PRIMARY"]}">TECH.MATRIX</text>',
+        f'<text x="180" y="26" font-size="13" fill="{t["DIM"]}">./stack.sh --capabilities</text>',
+        f'<text x="{W - 10}" y="26" text-anchor="end" font-size="12.5" fill="{t["MUTED"]}">4 domains · production toolkit</text>',
+        f'<line x1="5" y1="38" x2="{W - 5}" y2="38" stroke="url(#{p}_accent)" stroke-width="1.8" opacity="0.8"/>',
     ]
 
-    gap = 12
-    cw = (W - 10 - gap * 3) / 4
+    gap_x, gap_y = 14, 14
+    cw = (W - 10 - gap_x) / 2
+    ch = 138
     for i, (title, accent, items) in enumerate(cols):
-        cx = 5 + i * (cw + gap)
-        cy = 44
-        ch = 146
-        b = 0.15 + i * 0.12
+        cx = 5 + (i % 2) * (cw + gap_x)
+        cy = 52 + (i // 2) * (ch + gap_y)
+        b = 0.12 + i * 0.10
         out.append(
             f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="{b:.2f}s" fill="freeze"/>'
-            f'<rect x="{cx:.1f}" y="{cy}" width="{cw:.1f}" height="{ch}" rx="11" fill="{t["PANEL"]}" stroke="{t["LINE"]}"/>'
-            f'<rect x="{cx:.1f}" y="{cy}" width="{cw:.1f}" height="3" rx="1.5" fill="{accent}" opacity="0.85"/>'
-            f'<text x="{cx + 16:.1f}" y="{cy + 27}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{accent}">{esc(title)}</text>'
-            f'<line x1="{cx + 16:.1f}" y1="{cy + 37}" x2="{cx + cw - 16:.1f}" y2="{cy + 37}" stroke="{t["LINE"]}"/>'
+            f'<rect x="{cx:.1f}" y="{cy}" width="{cw:.1f}" height="{ch}" rx="12" fill="{t["PANEL"]}" stroke="{t["LINE"]}"/>'
+            f'<rect x="{cx:.1f}" y="{cy}" width="{cw:.1f}" height="3.5" rx="1.75" fill="{accent}" opacity="0.9"/>'
+            f'<text x="{cx + 20:.1f}" y="{cy + 31}" font-size="14" font-weight="700" letter-spacing="1.4" fill="{accent}">{esc(title)}</text>'
+            f'<line x1="{cx + 20:.1f}" y1="{cy + 43}" x2="{cx + cw - 20:.1f}" y2="{cy + 43}" stroke="{t["LINE"]}"/>'
         )
-        # Flow pills neatly inside column
-        px = cx + 16
-        py = cy + 50
-        max_px = cx + cw - 14
+        px = cx + 20
+        py = cy + 56
+        max_px = cx + cw - 18
         for item in items:
-            pw = max(52, len(item) * 6.8 + 18)
+            pw = max(50, len(item) * 9.0 + 30)
             if px + pw > max_px:
-                px = cx + 16
-                py += 30
+                px = cx + 20
+                py += 38
             out.append(
-                f'<rect x="{px:.1f}" y="{py}" width="{pw:.1f}" height="22" rx="6" fill="{t["PILL_BG"]}" stroke="{t["PILL_STROKE"]}"/>'
-                f'<circle cx="{px + 9:.1f}" cy="{py + 11}" r="2" fill="{accent}"/>'
-                f'<text x="{px + 15.5:.1f}" y="{py + 14.5}" font-size="10" font-weight="600" fill="{t["TEXT"]}">{esc(item)}</text>'
+                f'<rect x="{px:.1f}" y="{py}" width="{pw:.1f}" height="30" rx="8" fill="{t["PILL_BG"]}" stroke="{t["PILL_STROKE"]}"/>'
+                f'<circle cx="{px + 12:.1f}" cy="{py + 15}" r="2.8" fill="{accent}"/>'
+                f'<text x="{px + 21:.1f}" y="{py + 19.5}" font-size="13.5" font-weight="600" fill="{t["TEXT"]}">{esc(item)}</text>'
             )
-            px += pw + 6
+            px += pw + 8
         out.append("</g>")
 
     out.append("</svg>")
@@ -424,9 +423,9 @@ def build_stack(theme_name):
 
 
 def build_journey(theme_name):
-    """Dual-column Experience Timeline + Active Automation Systems & Leadership card."""
+    """Dual-column Experience Timeline + Active Automation Systems & Leadership card (large readable fonts)."""
     t = THEMES[theme_name]
-    W, H = 1180, 344
+    W, H = 1180, 444
     p = f"journey_{theme_name}"
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
@@ -435,107 +434,107 @@ def build_journey(theme_name):
         animated_border_defs(p, t),
         "</defs>",
         f'<rect width="{W}" height="{H}" rx="12" fill="{t["BG"]}"/>',
-        f'<text x="9" y="20" font-size="11.5" letter-spacing="2.2" font-weight="700" fill="{t["PRIMARY"]}">RUNTIME.LOG</text>',
-        f'<text x="130" y="20" font-size="10.5" fill="{t["DIM"]}">./history.sh --experience --impact</text>',
-        f'<text x="{W - 9}" y="20" text-anchor="end" font-size="10" fill="{t["MUTED"]}">experience · automation · community</text>',
-        f'<line x1="5" y1="30" x2="{W - 5}" y2="30" stroke="url(#{p}_accent)" stroke-width="1.5" opacity="0.78"/>',
+        f'<text x="10" y="26" font-size="16" letter-spacing="2.2" font-weight="700" fill="{t["PRIMARY"]}">RUNTIME.LOG</text>',
+        f'<text x="180" y="26" font-size="13" fill="{t["DIM"]}">./history.sh --experience --impact</text>',
+        f'<text x="{W - 10}" y="26" text-anchor="end" font-size="12.5" fill="{t["MUTED"]}">experience · automation · community</text>',
+        f'<line x1="5" y1="38" x2="{W - 5}" y2="38" stroke="url(#{p}_accent)" stroke-width="1.8" opacity="0.8"/>',
     ]
 
     # Left Card: Experience Timeline
-    lx, ly, lw, lh = 5, 44, 578, 288
+    lx, ly, lw, lh = 5, 52, 578, 380
     out.append(
         f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="12" fill="{t["PANEL"]}" stroke="{t["CARD_STROKE"]}"/>'
-        f'<rect x="{lx}" y="{ly}" width="{lw}" height="32" rx="12" fill="{t["BAR"]}"/>'
-        f'<rect x="{lx}" y="{ly + 18}" width="{lw}" height="14" fill="{t["BAR"]}"/>'
-        f'<line x1="{lx}" y1="{ly + 32}" x2="{lx + lw}" y2="{ly + 32}" stroke="{t["LINE"]}"/>'
-        f'<text x="{lx + 16}" y="{ly + 20}" font-size="10.5" font-weight="700" fill="{t["PRIMARY"]}">&#9679; EXPERIENCE.TIMELINE</text>'
-        f'<text x="{lx + lw - 16}" y="{ly + 20}" text-anchor="end" font-size="9.5" fill="{t["DIM"]}">git log --roles</text>'
+        f'<rect x="{lx}" y="{ly}" width="{lw}" height="40" rx="12" fill="{t["BAR"]}"/>'
+        f'<rect x="{lx}" y="{ly + 22}" width="{lw}" height="18" fill="{t["BAR"]}"/>'
+        f'<line x1="{lx}" y1="{ly + 40}" x2="{lx + lw}" y2="{ly + 40}" stroke="{t["LINE"]}"/>'
+        f'<text x="{lx + 18}" y="{ly + 25.5}" font-size="13.5" font-weight="700" fill="{t["PRIMARY"]}">&#9679; EXPERIENCE.TIMELINE</text>'
+        f'<text x="{lx + lw - 18}" y="{ly + 25}" text-anchor="end" font-size="12" fill="{t["DIM"]}">git log --roles</text>'
     )
 
-    # Vertical timeline spine
     spine_x = lx + 30
-    out.append(f'<line x1="{spine_x}" y1="{ly + 66}" x2="{spine_x}" y2="{ly + 240}" stroke="{t["LINE"]}" stroke-width="2"/>')
+    out.append(f'<line x1="{spine_x}" y1="{ly + 76}" x2="{spine_x}" y2="{ly + 318}" stroke="{t["LINE"]}" stroke-width="2.2"/>')
 
     roles = [
-        ("Freelance AI Automation Developer", "Self-Employed · Jan 2025 – Present", "n8n workflows, OCR pipelines, AI voice agents, CRM & invoice ops", t["PRIMARY"], True),
-        ("Full Stack Developer Intern", "Crimson Innovative Technologies Pvt. Ltd.", "Employee Task Management modules with Django, JS & MySQL", t["TERTIARY"], False),
-        ("Data Science & ML Intern", "Upskill Campus", "Exploratory Data Analysis, preprocessing & ML model evaluation", t["SECONDARY"], False),
+        ("Freelance AI Automation Developer", "Self-Employed · Jan 2025 – Present", "n8n workflows, OCR pipelines, AI voice", "agents, CRM & invoice automation.", t["PRIMARY"], True),
+        ("Full Stack Developer Intern", "Crimson Innovative Technologies Pvt. Ltd.", "Employee Task Management modules built", "with Django, JavaScript & MySQL.", t["TERTIARY"], False),
+        ("Data Science & ML Intern", "Upskill Campus", "Exploratory Data Analysis, preprocessing", "& machine learning model evaluation.", t["SECONDARY"], False),
     ]
-    ry = ly + 66
-    for idx, (title, org, desc, col, active) in enumerate(roles):
-        b = 0.25 + idx * 0.18
+    ry = ly + 76
+    for idx, (title, org, desc1, desc2, col, active) in enumerate(roles):
+        b = 0.20 + idx * 0.16
         pulse = (
-            f'<circle cx="{spine_x}" cy="{ry}" r="9" fill="{col}" opacity="0.25">'
-            f'<animate attributeName="r" values="6;13;6" dur="2.2s" repeatCount="indefinite"/>'
+            f'<circle cx="{spine_x}" cy="{ry}" r="10" fill="{col}" opacity="0.25">'
+            f'<animate attributeName="r" values="7;14;7" dur="2.2s" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0.35;0.05;0.35" dur="2.2s" repeatCount="indefinite"/></circle>'
             if active else ""
         )
         out.append(
             f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="{b:.2f}s" fill="freeze"/>'
             f'{pulse}'
-            f'<circle cx="{spine_x}" cy="{ry}" r="5" fill="{col}"/>'
-            f'<text x="{lx + 52}" y="{ry + 1}" font-size="13.5" font-weight="700" fill="{t["TEXT"]}">{esc(title)}</text>'
-            f'<text x="{lx + 52}" y="{ry + 18}" font-size="10.5" fill="{col}">{esc(org)}</text>'
-            f'<text x="{lx + 52}" y="{ry + 35}" font-size="10.5" fill="{t["MUTED"]}">{esc(desc)}</text>'
+            f'<circle cx="{spine_x}" cy="{ry}" r="5.5" fill="{col}"/>'
+            f'<text x="{lx + 52}" y="{ry + 4}" font-size="16.5" font-weight="700" fill="{t["TEXT"]}">{esc(title)}</text>'
+            f'<text x="{lx + 52}" y="{ry + 25}" font-size="13" font-weight="600" fill="{col}">{esc(org)}</text>'
+            f'<text x="{lx + 52}" y="{ry + 46}" font-size="13" fill="{t["MUTED"]}">{esc(desc1)}</text>'
+            f'<text x="{lx + 52}" y="{ry + 64}" font-size="13" fill="{t["MUTED"]}">{esc(desc2)}</text>'
             f'</g>'
         )
         if idx < 2:
-            out.append(f'<line x1="{lx + 52}" y1="{ry + 50}" x2="{lx + lw - 22}" y2="{ry + 50}" stroke="{t["LINE"]}"/>')
-        ry += 74
+            out.append(f'<line x1="{lx + 52}" y1="{ry + 82}" x2="{lx + lw - 22}" y2="{ry + 82}" stroke="{t["LINE"]}"/>')
+        ry += 108
 
-    # Right Card: Automation Systems + Leadership
-    rx, rly, rw, rh = 597, 44, 578, 288
+    # Right Card: Applied Automation & Leadership
+    rx, rly, rw, rh = 597, 52, 578, 380
     out.append(
         f'<rect x="{rx}" y="{rly}" width="{rw}" height="{rh}" rx="12" fill="{t["PANEL"]}" stroke="{t["CARD_STROKE_ALT"]}"/>'
-        f'<rect x="{rx}" y="{rly}" width="{rw}" height="32" rx="12" fill="{t["BAR"]}"/>'
-        f'<rect x="{rx}" y="{rly + 18}" width="{rw}" height="14" fill="{t["BAR"]}"/>'
-        f'<line x1="{rx}" y1="{rly + 32}" x2="{rx + rw}" y2="{rly + 32}" stroke="{t["LINE"]}"/>'
-        f'<text x="{rx + 16}" y="{rly + 20}" font-size="10.5" font-weight="700" fill="{t["TERTIARY"]}">&#9679; APPLIED.AUTOMATION &amp; LEADERSHIP</text>'
-        f'<text x="{rx + rw - 16}" y="{rly + 20}" text-anchor="end" font-size="9.5" fill="{t["DIM"]}">live systems</text>'
+        f'<rect x="{rx}" y="{rly}" width="{rw}" height="40" rx="12" fill="{t["BAR"]}"/>'
+        f'<rect x="{rx}" y="{rly + 22}" width="{rw}" height="18" fill="{t["BAR"]}"/>'
+        f'<line x1="{rx}" y1="{rly + 40}" x2="{rx + rw}" y2="{rly + 40}" stroke="{t["LINE"]}"/>'
+        f'<text x="{rx + 18}" y="{rly + 25.5}" font-size="13.5" font-weight="700" fill="{t["TERTIARY"]}">&#9679; APPLIED.AUTOMATION &amp; LEADERSHIP</text>'
+        f'<text x="{rx + rw - 18}" y="{rly + 25}" text-anchor="end" font-size="12" fill="{t["DIM"]}">live systems</text>'
     )
 
     autos = [
-        ("AI Telegram OCR", "Image-to-structured-data via OCR & AI", "OCR · n8n", t["PRIMARY"]),
-        ("AI Voice Agent", "Conversational AI for customer ops", "VOICE · LLM", t["TERTIARY"]),
-        ("Hospital Automation", "Automating repetitive clinic admin ops", "OPS · API", t["SECONDARY"]),
-        ("Business Suite", "Invoice, CRM, Email, WhatsApp & leads", "END-TO-END", t["PRIMARY"]),
+        ("AI Telegram OCR", "OCR · n8n", "Image-to-structured-data", "pipeline via OCR & AI", t["PRIMARY"]),
+        ("AI Voice Agent", "VOICE", "Conversational AI agents", "for customer operations", t["TERTIARY"]),
+        ("Hospital Auto", "OPS · API", "Workflow automation for", "repetitive clinic admin", t["SECONDARY"]),
+        ("Business Suite", "AUTO", "Invoice, CRM, Email,", "WhatsApp & lead flows", t["PRIMARY"]),
     ]
-    ay = rly + 48
-    for idx, (name, desc, tag, col) in enumerate(autos):
-        b = 0.25 + idx * 0.14
-        row_x = rx + 16 + (idx % 2) * 278
-        row_y = ay + (idx // 2) * 68
+    ay = rly + 56
+    for idx, (name, tag, d1, d2, col) in enumerate(autos):
+        b = 0.20 + idx * 0.12
+        row_x = rx + 16 + (idx % 2) * 276
+        row_y = ay + (idx // 2) * 90
         out.append(
             f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="{b:.2f}s" fill="freeze"/>'
-            f'<rect x="{row_x}" y="{row_y}" width="268" height="58" rx="8" fill="{t["PANEL_ALT"]}" stroke="{t["LINE"]}"/>'
-            f'<rect x="{row_x}" y="{row_y}" width="3" height="58" rx="1.5" fill="{col}"/>'
-            f'<text x="{row_x + 12}" y="{row_y + 20}" font-size="11.5" font-weight="700" fill="{t["TEXT"]}">{esc(name)}</text>'
-            f'<text x="{row_x + 256}" y="{row_y + 19}" text-anchor="end" font-size="8.2" font-weight="700" fill="{col}">{esc(tag)}</text>'
-            f'<text x="{row_x + 12}" y="{row_y + 39}" font-size="9.5" fill="{t["MUTED"]}">{esc(desc[:40])}</text>'
+            f'<rect x="{row_x}" y="{row_y}" width="268" height="78" rx="9" fill="{t["PANEL_ALT"]}" stroke="{t["LINE"]}"/>'
+            f'<rect x="{row_x}" y="{row_y}" width="3.5" height="78" rx="1.75" fill="{col}"/>'
+            f'<text x="{row_x + 14}" y="{row_y + 24}" font-size="14.5" font-weight="700" fill="{t["TEXT"]}">{esc(name)}</text>'
+            f'<text x="{row_x + 256}" y="{row_y + 23}" text-anchor="end" font-size="10.5" font-weight="700" fill="{col}">{esc(tag)}</text>'
+            f'<text x="{row_x + 14}" y="{row_y + 46}" font-size="12.5" fill="{t["MUTED"]}">{esc(d1)}</text>'
+            f'<text x="{row_x + 14}" y="{row_y + 64}" font-size="12.5" fill="{t["MUTED"]}">{esc(d2)}</text>'
             f'</g>'
         )
 
-    # Leadership & Community section at bottom of right panel
-    lby = rly + 194
+    lby = rly + 242
     out.append(f'<line x1="{rx + 16}" y1="{lby}" x2="{rx + rw - 16}" y2="{lby}" stroke="{t["LINE"]}"/>')
-    out.append(f'<text x="{rx + 16}" y="{lby + 20}" font-size="9.5" letter-spacing="1.5" font-weight="700" fill="{t["SECONDARY"]}">LEADERSHIP &amp; COMMUNITY</text>')
+    out.append(f'<text x="{rx + 16}" y="{lby + 24}" font-size="12" letter-spacing="1.4" font-weight="700" fill="{t["SECONDARY"]}">LEADERSHIP &amp; COMMUNITY</text>')
 
     badges = [
-        ("Google Student Ambassador '26", t["PRIMARY"], 16, lby + 32, 206),
-        ("GFG Campus Mantri '26", t["TERTIARY"], 230, lby + 32, 162),
-        ("GDG Community Member", t["SECONDARY"], 400, lby + 32, 160),
+        ("Google Student Ambassador '26", t["PRIMARY"], 16, lby + 38, 272),
+        ("GFG Campus Mantri '26", t["TERTIARY"], 298, lby + 38, 262),
+        ("GDG Community Member", t["SECONDARY"], 16, lby + 74, 218),
     ]
     for label, col, ox, oy, bw in badges:
         out.append(
-            f'<rect x="{rx + ox}" y="{oy}" width="{bw}" height="24" rx="12" fill="{t["PILL_BG"]}" stroke="{col}" stroke-opacity="0.5"/>'
-            f'<text x="{rx + ox + bw / 2:.1f}" y="{oy + 15.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="{t["TEXT"]}">{esc(label)}</text>'
+            f'<rect x="{rx + ox}" y="{oy}" width="{bw}" height="28" rx="14" fill="{t["PILL_BG"]}" stroke="{col}" stroke-opacity="0.55"/>'
+            f'<text x="{rx + ox + bw / 2:.1f}" y="{oy + 18.5}" text-anchor="middle" font-size="12" font-weight="700" fill="{t["TEXT"]}">{esc(label)}</text>'
         )
 
-    # Currently exploring ticker
+    # Exploring pill inline with GDG badge on row 2
     out.append(
-        f'<text x="{rx + 16}" y="{lby + 78}" font-size="10" fill="{t["MUTED"]}">'
-        f'<tspan fill="{t["PRIMARY"]}" font-weight="700">EXPLORING &#9656; </tspan>'
-        f'Agentic Workflows · RAG · System Design · Distributed Systems · Granite Marketplace</text>'
+        f'<text x="{rx + 248}" y="{lby + 92.5}" font-size="12" fill="{t["MUTED"]}">'
+        f'<tspan fill="{t["PRIMARY"]}" font-weight="700">NEXT &#9656; </tspan>'
+        f'Agentic AI · RAG · System Design</text>'
     )
 
     out.append("</svg>")
