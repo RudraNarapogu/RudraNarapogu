@@ -7,6 +7,7 @@ Generate all custom theme-aware animated SVG assets for RudraNarapogu's GitHub p
 
 Pure vector SVG + SMIL animation. Zero external dependencies. Lightweight & crisp on GitHub.
 """
+import base64
 import html
 import math
 import os
@@ -137,12 +138,20 @@ def hex_points(cx, cy, r, rotate_deg=-30):
     return " ".join(pts)
 
 
+def load_portrait_b64():
+    for candidate in ("assets/rudra-portrait.jpg", "assets/rudra-portrait.png"):
+        if os.path.exists(candidate):
+            mime = "image/jpeg" if candidate.endswith(".jpg") else "image/png"
+            with open(candidate, "rb") as f:
+                return f"data:{mime};base64," + base64.b64encode(f.read()).decode()
+    return None
+
+
 def build_agent_core(t, theme_name):
-    """Left panel animated Agentic Workflow & Neural Core visualization."""
-    # Panel bounds: x=36, y=84, w=404, h=492  => center (238, 300)
-    cx, cy = 238, 294
+    """Left panel: Cyber-editorial animated portrait HUD using Rudra's custom avatar."""
     out = []
     a = out.append
+    portrait_b64 = load_portrait_b64()
 
     # Blueprint dot grid inside panel
     a(f'<pattern id="dotGrid_{theme_name}" width="22" height="22" patternUnits="userSpaceOnUse">')
@@ -150,101 +159,68 @@ def build_agent_core(t, theme_name):
     a('</pattern>')
     a(f'<rect x="38" y="86" width="400" height="488" rx="9" fill="url(#dotGrid_{theme_name})"/>')
 
-    # Subtle radial glow behind core
-    a(f'<radialGradient id="coreGlow_{theme_name}" cx="50%" cy="50%" r="50%">')
-    a(f'<stop offset="0%" stop-color="{t["PRIMARY"]}" stop-opacity="0.28"/>')
-    a(f'<stop offset="55%" stop-color="{t["TERTIARY"]}" stop-opacity="0.08"/>')
-    a(f'<stop offset="100%" stop-color="{t["PRIMARY"]}" stop-opacity="0"/>')
-    a('</radialGradient>')
-    a(f'<circle cx="{cx}" cy="{cy}" r="165" fill="url(#coreGlow_{theme_name})"/>')
-
-    # Top mini HUD bar inside VISUAL panel
-    a(f'<text x="54" y="110" font-size="9.5" letter-spacing="1.6" fill="{t["DIM"]}">TOPOLOGY // 6-NODE</text>')
+    # Top mini HUD bar inside visual panel
+    a(f'<text x="54" y="110" font-size="9.5" letter-spacing="1.6" fill="{t["DIM"]}">SUBJECT // RUDRA.PNG</text>')
     a(f'<text x="422" y="110" text-anchor="end" font-size="9.5" fill="{t["PRIMARY"]}">'
-      f'&#9679; ORCHESTRATING<animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/></text>')
+      f'&#9679; VERIFIED<animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/></text>')
     a(f'<line x1="54" y1="120" x2="422" y2="120" stroke="{t["LINE"]}"/>')
 
-    # Counter-rotating orbital telemetry rings
-    a(f'<circle cx="{cx}" cy="{cy}" r="142" fill="none" stroke="{t["RING_TRACK"]}" stroke-width="1"/>')
-    a(f'<circle cx="{cx}" cy="{cy}" r="128" fill="none" stroke="{t["PRIMARY"]}" stroke-width="1.1" '
-      f'stroke-dasharray="4 10" opacity="0.45">'
-      f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="38s" repeatCount="indefinite"/>'
-      f'</circle>')
-    a(f'<circle cx="{cx}" cy="{cy}" r="88" fill="none" stroke="{t["TERTIARY"]}" stroke-width="1.2" '
-      f'stroke-dasharray="16 8 4 8" opacity="0.5">'
-      f'<animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="26s" repeatCount="indefinite"/>'
-      f'</circle>')
+    # Portrait viewport frame: 368 x 342 centered cleanly inside panel
+    px, py, pw, ph = 54, 132, 368, 340
+    a(f'<defs>')
+    a(f'<clipPath id="portraitClip_{theme_name}"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12"/></clipPath>')
+    a(f'<linearGradient id="portraitVig_{theme_name}" x1="0" y1="0" x2="0" y2="1">')
+    a(f'<stop offset="0%" stop-color="{t["BG"]}" stop-opacity="0.22"/>')
+    a(f'<stop offset="22%" stop-color="{t["BG"]}" stop-opacity="0"/>')
+    a(f'<stop offset="76%" stop-color="{t["BG"]}" stop-opacity="0"/>')
+    a(f'<stop offset="100%" stop-color="{t["BG"]}" stop-opacity="0.58"/>')
+    a(f'</linearGradient>')
+    a(f'</defs>')
 
-    # Expanding sonar pulse
-    for i in range(2):
-        begin = i * 2.0
-        a(f'<circle cx="{cx}" cy="{cy}" r="42" fill="none" stroke="{t["PRIMARY"]}" stroke-width="1.4" opacity="0">'
-          f'<animate attributeName="r" values="42;142" dur="4s" begin="{begin:.1f}s" repeatCount="indefinite"/>'
-          f'<animate attributeName="opacity" values="0.55;0" dur="4s" begin="{begin:.1f}s" repeatCount="indefinite"/>'
-          f'</circle>')
+    # Outer glowing frame behind portrait
+    a(f'<rect x="{px - 2}" y="{py - 2}" width="{pw + 4}" height="{ph + 4}" rx="14" fill="none" '
+      f'stroke="url(#hero_{theme_name}_accent)" stroke-width="2.5" opacity="0.55" filter="url(#{theme_name}_glow3)"/>')
 
-    # 6 Workflow nodes arranged around center
-    radius = 128
-    nodes = [
-        ("TRIG", "Webhook", -90, t["SECONDARY"]),
-        ("OCR", "Doc AI", -30, t["TERTIARY"]),
-        ("LLM", "Agents", 30, t["PRIMARY"]),
-        ("MEM", "RAG/DB", 90, t["TERTIARY"]),
-        ("n8n", "Flows", 150, t["SECONDARY"]),
-        ("API", "Ship", 210, t["PRIMARY"]),
-    ]
-    node_pos = []
-    for label, sub, deg, col in nodes:
-        rad = math.radians(deg)
-        nx = cx + radius * math.cos(rad)
-        ny = cy + radius * math.sin(rad)
-        node_pos.append((nx, ny, label, sub, col))
+    if portrait_b64:
+        a(f'<g clip-path="url(#portraitClip_{theme_name})">')
+        a(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="#111827"/>')
+        # Centered subtle breathing zoom so portrait feels alive and stays dead-center
+        pcx, pcy = px + pw / 2, py + ph / 2
+        a(f'<g transform="translate({pcx:.1f},{pcy:.1f})">'
+          f'<animateTransform attributeName="transform" type="scale" values="1;1.035;1" '
+          f'dur="12s" repeatCount="indefinite" additive="sum" '
+          f'calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>'
+          f'<image x="{-pw / 2:.1f}" y="{-pw / 2 - 4:.1f}" width="{pw}" height="{pw}" href="{portrait_b64}" '
+          f'preserveAspectRatio="xMidYMid slice"/>'
+          f'</g>')
+        # Soft edge vignette to blend yellow artwork with Obsidian/Paper frame
+        a(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="url(#portraitVig_{theme_name})"/>')
+        # Subtle cyber scanline sweeping softly down portrait
+        a(f'<rect x="{px}" y="{py}" width="{pw}" height="2.5" fill="{t["PRIMARY"]}" opacity="0.32">'
+          f'<animate attributeName="y" values="{py};{py + ph - 3};{py}" dur="6.5s" repeatCount="indefinite"/></rect>')
+        # Subtle floating HUD badges inside bottom/top edges of portrait
+        a(f'<rect x="{px + 10}" y="{py + 10}" width="92" height="20" rx="10" fill="rgba(11,15,23,0.78)" stroke="{t["PRIMARY"]}" stroke-opacity="0.65"/>')
+        a(f'<circle cx="{px + 21}" cy="{py + 20}" r="3" fill="{t["PRIMARY"]}">'
+          f'<animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>')
+        a(f'<text x="{px + 29}" y="{py + 23.5}" font-size="9" font-weight="700" fill="#F8FAFC" letter-spacing="0.8">ID: RN-26</text>')
 
-    # Ring edges between consecutive nodes + animated data packets
-    for i in range(6):
-        x1, y1, _, _, c1 = node_pos[i]
-        x2, y2, _, _, c2 = node_pos[(i + 1) % 6]
-        # Slightly curved outward quadratic path
-        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-        dx, dy = mx - cx, my - cy
-        qx, qy = mx + dx * 0.16, my + dy * 0.16
-        pid = f"edge_{theme_name}_{i}"
-        a(f'<path id="{pid}" d="M {x1:.1f} {y1:.1f} Q {qx:.1f} {qy:.1f} {x2:.1f} {y2:.1f}" '
-          f'fill="none" stroke="{c1}" stroke-width="1.2" opacity="0.32"/>')
-        a(f'<circle r="3" fill="{c1}" filter="url(#{theme_name}_glow3)">'
-          f'<animateMotion dur="2.6s" begin="{i * 0.42:.2f}s" repeatCount="indefinite">'
-          f'<mpath href="#{pid}"/></animateMotion></circle>')
+        a(f'<rect x="{px + pw - 118}" y="{py + ph - 30}" width="108" height="20" rx="10" fill="rgba(11,15,23,0.82)" stroke="{t["SECONDARY"]}" stroke-opacity="0.72"/>')
+        a(f'<text x="{px + pw - 64}" y="{py + ph - 16.5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FDE68A" letter-spacing="0.7">AI · BUILDER</text>')
 
-    # Spoke links from each node into the central core + inbound/outbound packets
-    for i, (nx, ny, label, sub, col) in enumerate(node_pos):
-        pid = f"spoke_{theme_name}_{i}"
-        a(f'<path id="{pid}" d="M {nx:.1f} {ny:.1f} L {cx} {cy}" fill="none" stroke="{col}" '
-          f'stroke-width="1.1" stroke-dasharray="3 5" opacity="0.45"/>')
-        a(f'<circle r="2.6" fill="{t["TEXT"]}" opacity="0.9">'
-          f'<animateMotion dur="2.2s" begin="{i * 0.36:.2f}s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear">'
-          f'<mpath href="#{pid}"/></animateMotion></circle>')
+        # Inner corner reticle ticks
+        tk = "#F8FAFC"
+        a(f'<path d="M {px + 10} {py + ph - 20} L {px + 10} {py + ph - 10} L {px + 20} {py + ph - 10}" fill="none" stroke="{tk}" stroke-width="1.4" opacity="0.6"/>')
+        a(f'<path d="M {px + pw - 20} {py + 10} L {px + pw - 10} {py + 10} L {px + pw - 10} {py + 20}" fill="none" stroke="{tk}" stroke-width="1.4" opacity="0.6"/>')
+        a('</g>')
 
-    # Central Hex Reactor with stylized R monogram
-    a(f'<polygon points="{hex_points(cx, cy, 48)}" fill="{t["PANEL"]}" stroke="url(#hero_{theme_name}_accent)" stroke-width="2.2" filter="url(#{theme_name}_glow3)"/>')
-    a(f'<polygon points="{hex_points(cx, cy, 40)}" fill="{t["BADGE_BG"]}" stroke="{t["PRIMARY"]}" stroke-width="1" opacity="0.9"/>')
-    a(f'<text x="{cx}" y="{cy + 9}" text-anchor="middle" font-size="30" font-weight="800" fill="{t["TEXT"]}" letter-spacing="-1">R</text>')
-    a(f'<text x="{cx}" y="{cy + 24}" text-anchor="middle" font-size="7.5" letter-spacing="2" fill="{t["PRIMARY"]}">CORE</text>')
-
-    # Draw outer nodes
-    for i, (nx, ny, label, sub, col) in enumerate(node_pos):
-        a(f'<g>')
-        a(f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="25" fill="{t["PANEL"]}" stroke="{col}" stroke-width="1.6"/>')
-        a(f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="21" fill="{col}" opacity="0.08">'
-          f'<animate attributeName="opacity" values="0.06;0.20;0.06" dur="2.8s" begin="{i * 0.4:.2f}s" repeatCount="indefinite"/></circle>')
-        a(f'<text x="{nx:.1f}" y="{ny + 1:.1f}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{t["TEXT"]}">{label}</text>')
-        a(f'<text x="{nx:.1f}" y="{ny + 12.5:.1f}" text-anchor="middle" font-size="7.5" fill="{col}">{sub}</text>')
-        a(f'</g>')
+    # Crisp animated border stroke
+    a(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="none" '
+      f'stroke="url(#hero_{theme_name}_accent)" stroke-width="1.6"/>')
 
     # Mini animated waveform / signal bars strip at bottom of visual panel
     a(f'<rect x="54" y="484" width="368" height="72" rx="8" fill="{t["PANEL_ALT"]}" stroke="{t["LINE"]}"/>')
     a(f'<text x="68" y="504" font-size="9.5" letter-spacing="1.4" fill="{t["DIM"]}">AGENT.TELEMETRY</text>')
     a(f'<text x="408" y="504" text-anchor="end" font-size="9.5" fill="{t["SECONDARY"]}">99.4% UPTIME</text>')
-    # Waveform bars
     bar_x = 68
     bar_base = 544
     bar_heights = [10, 18, 12, 24, 16, 26, 14, 20, 28, 15, 22, 11, 19, 25, 13, 17, 23, 12, 20, 14, 26, 18, 13, 21]
@@ -259,16 +235,11 @@ def build_agent_core(t, theme_name):
             f'</rect>'
         )
         bar_x += 7.4
-    # Right side mini stats inside telemetry box
     a(f'<line x1="256" y1="514" x2="256" y2="546" stroke="{t["LINE"]}"/>')
     a(f'<text x="270" y="527" font-size="9.5" fill="{t["MUTED"]}">NODES  <tspan fill="{t["TEXT"]}" font-weight="700">06</tspan></text>')
     a(f'<text x="270" y="544" font-size="9.5" fill="{t["MUTED"]}">MODE   <tspan fill="{t["PRIMARY"]}" font-weight="700">AGENTIC</tspan></text>')
     a(f'<text x="342" y="527" font-size="9.5" fill="{t["MUTED"]}">FLOW  <tspan fill="{t["TERTIARY"]}" font-weight="700">SYNC</tspan></text>')
     a(f'<text x="342" y="544" font-size="9.5" fill="{t["MUTED"]}">SHIP  <tspan fill="{t["SECONDARY"]}" font-weight="700">AUTO</tspan></text>')
-
-    # Subtle scanline bar sweeping softly down visual panel
-    a(f'<rect x="38" y="86" width="400" height="2" fill="{t["PRIMARY"]}" opacity="0.18">'
-      f'<animate attributeName="y" values="86;572;86" dur="8s" repeatCount="indefinite"/></rect>')
 
     # Corner HUD brackets
     b_col = t["PRIMARY"]
@@ -308,7 +279,7 @@ def build_hero(theme_name):
         f'rudra@ai-lab ~ % ./profile.sh --agentic --live</text>',
         f'<text x="{W - 28}" y="29" text-anchor="end" font-size="10.5" fill="{t["DIM"]}">v2.6</text>',
         # Left panel label + frame
-        f'<text x="38" y="74" font-size="10" letter-spacing="3" fill="{t["DIM"]}">AGENT.PIPELINE</text>',
+        f'<text x="38" y="74" font-size="10" letter-spacing="3" fill="{t["DIM"]}">VISUAL.ID</text>',
         f'<rect x="36" y="84" width="404" height="492" rx="10" fill="{t["BG"]}" stroke="{t["CARD_STROKE"]}"/>',
         build_agent_core(t, theme_name),
         # Right panel header
