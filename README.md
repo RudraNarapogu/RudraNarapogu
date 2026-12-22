@@ -1,228 +1,118 @@
+<!-- ===== THEME-AWARE HERO TERMINAL ===== -->
+<!-- GitHub automatically renders dark.svg in dark mode and light.svg in light mode -->
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/light.svg" />
+    <img width="100%" alt="Rudra Narapogu — AI Automation & Agentic AI Developer" src="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/dark.svg" />
+  </picture>
+</div>
+
+<br/>
+
+<!-- ===== TECH STACK & AI CAPABILITIES MATRIX ===== -->
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/assets/stack-light.svg" />
+    <img width="100%" alt="Tech Stack & AI Capabilities" src="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/assets/stack-dark.svg" />
+  </picture>
+</div>
+
+<br/>
+
+<!-- ===== LIVE SHIPPED PROJECTS (AUTO-UPDATED EVERY 6H) ===== -->
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/projects/projects.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/projects/projects-light.svg" />
+    <img width="100%" alt="Shipped Systems & Featured Projects" src="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/assets/projects.svg" />
+  </picture>
+</div>
+
+<br/>
+
+<!-- ===== EXPERIENCE, APPLIED AUTOMATION & LEADERSHIP ===== -->
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/assets/journey-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/assets/journey-light.svg" />
+    <img width="100%" alt="Experience Timeline, Automation Systems & Leadership" src="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/main/assets/journey-dark.svg" />
+  </picture>
+</div>
+
+<br/>
+
+<!-- ===== GITHUB ANALYTICS (THEME-MATCHED) ===== -->
+
 <div align="center">
 
-# Hey 👋 I'm Rudra Narapogu
+<!-- Streak — full width -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=RudraNarapogu&hide_border=true&background=0B0F17&stroke=10B981&ring=F59E0B&fire=38BDF8&currStreakLabel=10B981&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B&titleColor=10B981&card_width=1180" />
+  <img width="100%" alt="Rudra Narapogu's GitHub Streak" src="https://streak-stats.demolab.com/?user=RudraNarapogu&hide_border=true&background=FFFFFF&stroke=059669&ring=D97706&fire=0284C7&currStreakLabel=059669&sideLabels=475569&currStreakNum=0F172A&sideNums=0F172A&dates=94A3B8&titleColor=059669&card_width=1180" />
+</picture>
 
-### Building Intelligent Systems • AI Automation • Software Engineering
+<br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=22&pause=1000&color=4ADE80&center=true&vCenter=true&width=700&lines=Building+Intelligent+Systems;AI+Automation+Developer;Software+Engineering+Student;Always+Exploring+New+Ideas;Turning+Ideas+Into+Real+Products" />
-
-[Portfolio](#) •
-[LinkedIn](https://www.linkedin.com/in/rudranarapogu/) •
-[GitHub](https://github.com/RudraNarapogu) •
-[Instagram](https://www.instagram.com/buildwith.rudra/) •
-[narapogurudra@gmail.com](mailto:narapogurudra@gmail.com)
+<!-- Stats + Top Languages — side by side -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=RudraNarapogu&show_icons=true&count_private=true&include_all_commits=true&hide_rank=true&hide_border=true&title_color=10B981&icon_color=F59E0B&text_color=94A3B8&bg_color=0B0F17&card_width=500" />
+  <img width="49%" alt="Rudra Narapogu's GitHub Stats" src="https://github-readme-stats.vercel.app/api?username=RudraNarapogu&show_icons=true&count_private=true&include_all_commits=true&hide_rank=true&hide_border=true&title_color=059669&icon_color=D97706&text_color=0F172A&bg_color=FFFFFF&card_width=500" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=RudraNarapogu&layout=compact&langs_count=8&hide_border=true&title_color=10B981&text_color=94A3B8&bg_color=0B0F17&card_width=500" />
+  <img width="49%" alt="Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=RudraNarapogu&layout=compact&langs_count=8&hide_border=true&title_color=059669&text_color=0F172A&bg_color=FFFFFF&card_width=500" />
+</picture>
 
 </div>
 
----
+<br/>
 
-# 💫 About Me
+<!-- ===== CONTRIBUTION SNAKE (AUTO-UPDATED EVERY 12H) ===== -->
 
-I am a **Computer Science (Data Science)** student passionate about building software that solves real-world problems through **Artificial Intelligence, Automation, and Modern Software Engineering**.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/output/snake-light.svg" />
+    <img width="100%" alt="Snake eating Rudra's contributions" src="https://raw.githubusercontent.com/RudraNarapogu/RudraNarapogu/output/snake-dark.svg" />
+  </picture>
+</div>
 
-What started as learning programming to secure a software engineering career evolved into something much bigger—building intelligent systems, experimenting with AI, and creating products that simplify complex workflows.
+<br/>
 
-I enjoy exploring technologies that push me beyond traditional application development. Every project is an opportunity to learn, improve, and build something meaningful.
-
-> **"I don't just build applications—I build systems that make work smarter."**
-
----
-
-# 🚀 What I'm Currently Building
-
-- 🔹 AI-powered automation workflows
-- 🔹 Intelligent OCR & document processing systems
-- 🔹 Business process automation
-- 🔹 Full-stack web applications
-- 🔹 Granite marketplace platform (currently in development)
-- 🔹 Exploring Agentic AI systems
-
----
-
-# 🛠️ Tech Stack
-
-### 🤖 AI & Automation
-<p>
-<img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white"/>
-<img src="https://img.shields.io/badge/Prompt%20Engineering-8A2BE2?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/LLMs-10A37F?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/OCR-FF6F00?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Workflow%20Automation-009688?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/REST%20APIs-4CAF50?style=for-the-badge"/>
-</p>
-
-### 💻 Languages
-<p>
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-<img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
-<img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white"/>
-</p>
-
-### 🎨 Frontend
-<p>
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
-</p>
-
-### ⚙️ Backend
-<p>
-<img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white"/>
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
-<img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge"/>
-</p>
-
-### ☁️ Cloud & DevOps
-<p>
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
-<img src="https://img.shields.io/badge/Cloud%20Computing-4285F4?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/AWS-Learning-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white"/>
-</p>
-
-### 🧰 Developer Tools
-<p>
-<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
-<img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white"/>
-</p>
-
----
-
-# 💼 Professional Experience
-
-### 💻 Freelance AI Automation Developer
-**Jan 2025 – Present**
-
-- Designed AI-powered workflow automation using **n8n**, APIs, and LLMs.
-- Built intelligent OCR pipelines for document processing.
-- Developed AI voice agent workflows.
-- Automated business operations including CRM, invoices, email, and lead qualification.
-
----
-
-### 🏢 Full Stack Developer Intern
-**Crimson Innovative Technologies Pvt. Ltd.**
-
-- Built modules for an Employee Task Management System.
-- Worked with Django, JavaScript, and MySQL.
-- Improved backend workflow efficiency and optimized database performance.
-
----
-
-### 📊 Data Science & Machine Learning Intern
-**Upskill Campus**
-
-- Performed Exploratory Data Analysis.
-- Built machine learning models.
-- Worked on data preprocessing and model evaluation.
-
----
-
-# 🚀 Featured Projects
-
-### 📄 AI Telegram OCR Automation
-
-Intelligent document processing workflow that extracts structured information from images using OCR and AI before storing the data automatically.
-
-**Tech**
-Python • OCR • n8n • AI APIs
-
----
-
-### 🤖 AI Voice Agent
-
-Conversational AI workflows that automate customer interactions and repetitive business operations.
-
----
-
-### 🏥 Hospital Automation
-
-AI-powered automation for handling repetitive hospital administrative workflows.
-
----
-
-### 📧 Business Automation Suite
-
-Automations for:
-
-- Invoice Processing
-- CRM
-- Email
-- WhatsApp
-- Lead Qualification
-
----
-
-### 🚗 MekaNik
-
-An on-demand roadside assistance marketplace connecting vehicle owners with nearby mechanics through a seamless digital platform.
-
-🔗 https://github.com/RudraNarapogu/MekaNik
-
----
-
-# 🌱 Currently Exploring
-
-- AI Agents
-- Agentic Workflows
-- RAG Applications
-- System Design
-- Distributed Systems
-- Product Engineering
-- Scalable Backend Architecture
-
----
-
-# 🏆 Leadership & Community
-
-- 🌍 Google Student Ambassador 2026
-- 💚 GeeksforGeeks Campus Mantri 2026
-- 👥 GDG Community Member
-- 🤝 Active participant in AI and Developer Communities
-
----
-
-# 📊 GitHub Analytics
-
-<p align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=RudraNarapogu&show_icons=true&theme=tokyonight&hide_border=true"/>
-
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=RudraNarapogu&layout=compact&theme=tokyonight&hide_border=true"/>
-
-</p>
-
-<p align="center">
-
-<img src="https://streak-stats.demolab.com?user=RudraNarapogu&theme=tokyonight&hide_border=true"/>
-
-</p>
-
----
-
-# 🤝 Let's Connect
-
-📧 **Email**
-narapogurudra@gmail.com
-
-💼 **LinkedIn**
-https://www.linkedin.com/in/rudranarapogu/
-
-📷 **Instagram**
-https://www.instagram.com/buildwith.rudra/
-
-💻 **GitHub**
-https://github.com/RudraNarapogu
-
----
+<!-- ===== CONNECT BADGES ===== -->
 
 <div align="center">
 
-### "Always Exploring. Always Building."
+<a href="https://rudranarapogu.github.io/RudraPortfolio/">
+  <img src="https://img.shields.io/badge/Portfolio-0B0F17?style=for-the-badge&logo=googlechrome&logoColor=10B981&labelColor=0B0F17" alt="Portfolio" />
+</a>
+&nbsp;
+<a href="https://www.linkedin.com/in/rudranarapogu/">
+  <img src="https://img.shields.io/badge/LinkedIn-0B0F17?style=for-the-badge&logoColor=38BDF8&labelColor=0B0F17&logo=data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjMzhCREY4Ij48cGF0aCBkPSJNMjAuNDQ3IDIwLjQ1MmgtMy41NTR2LTUuNTY5YzAtMS4zMjgtLjAyNy0zLjAzNy0xLjg1Mi0zLjAzNy0xLjg1MyAwLTIuMTM2IDEuNDQ1LTIuMTM2IDIuOTM5djUuNjY3SDkuMzUxVjloMy40MTR2MS41NjFoLjA0NmMuNDc3LS45IDEuNjM3LTEuODUgMy4zNy0xLjg1IDMuNjAxIDAgNC4yNjcgMi4zNyA0LjI2NyA1LjQ1NXY2LjI4NnpNNS4zMzcgNy40MzNjLTEuMTQ0IDAtMi4wNjMtLjkyNi0yLjA2My0yLjA2NSAwLTEuMTM4LjkyLTIuMDYzIDIuMDYzLTIuMDYzIDEuMTQgMCAyLjA2NC45MjUgMi4wNjQgMi4wNjMgMCAxLjEzOS0uOTI1IDIuMDY1LTIuMDY0IDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDB6Ii8+PC9zdmc+" alt="LinkedIn" />
+</a>
+&nbsp;
+<a href="https://github.com/RudraNarapogu">
+  <img src="https://img.shields.io/badge/GitHub-0B0F17?style=for-the-badge&logo=github&logoColor=F8FAFC&labelColor=0B0F17" alt="GitHub" />
+</a>
+&nbsp;
+<a href="https://www.instagram.com/buildwith.rudra/">
+  <img src="https://img.shields.io/badge/Instagram-0B0F17?style=for-the-badge&logo=instagram&logoColor=F59E0B&labelColor=0B0F17" alt="Instagram" />
+</a>
+&nbsp;
+<a href="mailto:narapogurudra@gmail.com">
+  <img src="https://img.shields.io/badge/Email-0B0F17?style=for-the-badge&logo=gmail&logoColor=10B981&labelColor=0B0F17" alt="Email" />
+</a>
 
-*"The best way to predict the future is to build it."*
+</div>
 
-⭐ Thanks for visiting my profile!
+<br/>
 
+<div align="center">
+  <sub><strong>"Always Exploring. Always Building."</strong> · <em>The best way to predict the future is to build it.</em></sub>
 </div>

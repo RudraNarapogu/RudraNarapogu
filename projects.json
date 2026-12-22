@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Deal Intelligence",
+    "repo": "RudraNarapogu/Deal-Intelligence",
+    "description": "Self-improving B2B sales memory agent with Hindsight long-term memory & Groq LLM.",
+    "tags": ["Python", "Groq LLM", "Agentic AI"]
+  },
+  {
+    "name": "PayTrack",
+    "repo": "RudraNarapogu/paytrack",
+    "description": "Contractor payment & advance platform with immutable ledger, OTP auth & RBAC.",
+    "tags": ["JavaScript", "Docker", "PLpgSQL"]
+  },
+  {
+    "name": "MekaNik",
+    "repo": "RudraNarapogu/MekaNik",
+    "description": "On-demand roadside assistance marketplace with live dispatch & partner wallets.",
+    "tags": ["Django", "Python", "Marketplace"]
+  },
+  {
+    "name": "Aura Studio",
+    "repo": "RudraNarapogu/client-demo",
+    "description": "Cinematic photography & film studio web app with portfolio reel & quote builder.",
+    "tags": ["TypeScript", "React", "Tailwind"]
+  },
+  {
+    "name": "IPL Ticket Booking",
+    "repo": "RudraNarapogu/IPL-TICKET-BOOKING-SYSTEM-BY-RUDRA",
+    "description": "Real-time stadium seat booking engine with WebSockets, JWT auth & Prisma ORM.",
+    "tags": ["TypeScript", "Socket.IO", "Prisma"]
+  },
+  {
+    "name": "Agri Yield Predictor",
+    "repo": "RudraNarapogu/UCT-Prediction-of-Agriculture-Crop-Production-in-India",
+    "description": "ML pipeline forecasting Indian crop production from soil & weather datasets.",
+    "tags": ["Python", "ML", "Data Science"]
+  }
+]
